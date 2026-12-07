@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #faf9f6;
+    color: #20262d;
+    font-family: Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.container {
+    width: 90%;
+    max-width: 64rem;
+    margin: 0 auto;
+}
+
+.site-header,
+.site-footer {
+    background: #fff;
+    padding: 0.75rem 0;
+}
+
+.site-header {
+    border-bottom: 1px solid #dbdedb;
+}
+
+.site-footer {
+    border-top: 1px solid #dbdedb;
+    padding: 1.25rem 0;
+}
+
+.header-content,
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+}
+
+.header-content {
+    justify-content: space-between;
+}
+
+.nav-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: #245c4b;
+    text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+    outline: 2px solid #245c4b;
+    outline-offset: 3px;
+}
+
+.site-header a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+}
+
+.site-header a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.site-name:hover {
+    text-decoration: underline;
+}
+
+.site-name {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+section {
+    padding: 2.5rem 0;
+}
+
+.hero {
+    background: linear-gradient(120deg, #edf3ef, #f8faf7);
+    border-bottom: 1px solid #dbdedb;
+    padding: 3.5rem 0;
+}
+
+.profile-frame {
+    width: 10rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+}
+
+.profile-photo {
+    display: block;
+    width: 160%;
+    height: auto;
+    /* Move the enlarged photo up and left to center the face. */
+    margin-top: -26%;
+    margin-left: -31%;
+}
+
+.intro-label {
+    color: #245c4b;
+    font-weight: bold;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+p {
+    max-width: 60ch;
+    margin: 0 0 1rem;
+}
+
+.project-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    background: #245c4b;
+    color: white;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.project-button:hover {
+    background: #1b4639;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.project-card {
+    padding: 1.25rem;
+    background: white;
+    border: 1px solid #dbdedb;
+    border-radius: 0.5rem;
+}
+
+.project-card p {
+    margin-bottom: 0;
+}
+
+/* Add columns as the screen gets wider. */
+@media (min-width: 40rem) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 60rem) {
+    .project-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
