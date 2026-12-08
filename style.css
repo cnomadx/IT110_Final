@@ -2,12 +2,24 @@
     box-sizing: border-box;
 }
 
+html {
+    
+    scroll-padding-top: 11rem;
+}
+
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: #faf9f6;
     color: #20262d;
     font-family: Arial, sans-serif;
     line-height: 1.65;
+}
+
+main {
+    flex-grow: 1;
 }
 
 .container {
@@ -16,37 +28,52 @@ body {
     margin: 0 auto;
 }
 
-.site-header,
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.75rem 0;
+
+}
+
 .site-footer {
     background: #fff;
-    padding: 0.75rem 0;
-}
-
-.site-header {
-    border-bottom: 1px solid #dbdedb;
-}
-
-.site-footer {
     border-top: 1px solid #dbdedb;
     padding: 1.25rem 0;
 }
 
-.header-content,
+.header-content {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-highlight {
+    position: absolute;
+    background: #edf3ef;
+    border-radius: 1.5rem;
+    pointer-events: none;
+    transition: left 200ms ease, top 200ms ease, width 200ms ease, height 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-highlight {
+        transition: none;
+    }
+}
+
 .nav-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1rem;
-}
-
-.header-content {
-    justify-content: space-between;
-}
-
-.nav-links {
+    justify-content: center;
+    gap: 0.25rem;
     margin: 0;
-    padding: 0;
+    padding: 0.375rem 0.5rem;
     list-style: none;
+    background: #fff;
+    border: 1px solid #dbdedb;
+    border-radius: 5rem;
+    box-shadow: 0 4px 12px #20262d26;
 }
 
 a {
@@ -60,22 +87,23 @@ a:focus-visible {
 }
 
 .site-header a {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     min-height: 44px;
     align-items: center;
+    padding: 0 0.625rem;
+    border-radius: 1.5rem;
+    text-decoration: none;
 }
 
 .site-header a:hover {
     text-decoration-thickness: 2px;
 }
 
-.site-name:hover {
-    text-decoration: underline;
-}
-
-.site-name {
+.nav-links a[aria-current="page"] {
     font-weight: bold;
-    text-decoration: none;
+    text-decoration-thickness: 2px;
 }
 
 section {
@@ -162,6 +190,10 @@ p {
 
 /* Add columns as the screen gets wider. */
 @media (min-width: 40rem) {
+    html {
+        scroll-padding-top: 6rem;
+    }
+
     .project-grid {
         grid-template-columns: repeat(2, 1fr);
     }

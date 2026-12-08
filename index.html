@@ -5,24 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eddie Gause | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <div class="container header-content">
-            <a class="site-name" href="#home">Eddie Gause</a>
-            <nav aria-label="Main navigation">
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects and Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav class="container header-content" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects and Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <span class="nav-highlight" aria-hidden="true" hidden></span>
+        </nav>
     </header>
 
     <main>
-        <section id="home" class="hero">
+        <section id="home" class="hero" tabindex="-1">
             <div class="container">
                 <div class="profile-frame">
                     <img class="profile-photo" src="images/Profile.jpg" alt="Portrait of Eddie Gause" width="640" height="960">
@@ -33,12 +32,12 @@
             </div>
         </section>
 
-        <section id="about" class="container">
+        <section id="about" class="container" tabindex="-1">
             <h2>About Me</h2>
             <p>I’m a student at Caraga State University. I built this portfolio for IT110 to share my projects and show what I’m learning about web development.</p>
         </section>
 
-        <section id="projects" class="container">
+        <section id="projects" class="container" tabindex="-1">
             <h2>Projects and Skills</h2>
             <p><strong>Skills I’m practicing:</strong> HTML, CSS, and JavaScript.</p>
             <!-- Replace these placeholders with your real projects, screenshots, and links. -->
@@ -58,7 +57,7 @@
             </div>
         </section>
 
-        <section id="contact" class="container">
+        <section id="contact" class="container" tabindex="-1">
             <h2>Contact</h2>
             <!-- Add a public email address and a mailto link before publishing. -->
             <p>Email address to be added.</p>
