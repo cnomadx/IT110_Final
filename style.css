@@ -3,8 +3,10 @@
 }
 
 html {
-    
+    color-scheme: dark;
     scroll-padding-top: 11rem;
+    /* Scrollbar colors: draggable thumb first, track second. */
+    scrollbar-color: #6b9e8a #101415;
 }
 
 body {
@@ -12,8 +14,9 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: #faf9f6;
-    color: #20262d;
+    background: #0c0f10;
+    background-image: radial-gradient(ellipse at top, #1b2927, transparent 65%);
+    color: #edf2ef;
     font-family: Arial, sans-serif;
     line-height: 1.65;
 }
@@ -33,12 +36,11 @@ main {
     top: 0;
     z-index: 1;
     padding: 0.75rem 0;
-
 }
 
 .site-footer {
-    background: #fff;
-    border-top: 1px solid #dbdedb;
+    background: #101415;
+    border-top: 1px solid #35413e;
     padding: 1.25rem 0;
 }
 
@@ -50,16 +52,10 @@ main {
 
 .nav-highlight {
     position: absolute;
-    background: #edf3ef;
+    background: #314840;
     border-radius: 1.5rem;
     pointer-events: none;
     transition: left 200ms ease, top 200ms ease, width 200ms ease, height 200ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .nav-highlight {
-        transition: none;
-    }
 }
 
 .nav-links {
@@ -70,19 +66,19 @@ main {
     margin: 0;
     padding: 0.375rem 0.5rem;
     list-style: none;
-    background: #fff;
-    border: 1px solid #dbdedb;
+    background: #171e1e;
+    border: 1px solid #35413e;
     border-radius: 5rem;
-    box-shadow: 0 4px 12px #20262d26;
+    box-shadow: 0 6px 20px #0008;
 }
 
 a {
-    color: #245c4b;
+    color: #a8e0c6;
     text-underline-offset: 0.2em;
 }
 
 a:focus-visible {
-    outline: 2px solid #245c4b;
+    outline: 2px solid #a8e0c6;
     outline-offset: 3px;
 }
 
@@ -98,7 +94,7 @@ a:focus-visible {
 }
 
 .site-header a:hover {
-    text-decoration-thickness: 2px;
+    text-decoration: none;
 }
 
 .nav-links a[aria-current="page"] {
@@ -111,18 +107,37 @@ section {
 }
 
 .hero {
-    background: linear-gradient(120deg, #edf3ef, #f8faf7);
-    border-bottom: 1px solid #dbdedb;
+    background: linear-gradient(120deg, #151b1d, #1c2e29);
+    border-bottom: 1px solid #35413e;
     padding: 3.5rem 0;
+}
+
+.hero h1 {
+    margin-bottom: 0.25rem;
+}
+
+.hero-intro {
+    font-style: italic;
+    font-size: 1.25rem;
+    max-width: 60ch;
+    margin: 0 0 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    max-width: 60ch;
+    margin: 1rem 0 1rem;
 }
 
 .profile-frame {
     width: 10rem;
     max-width: 100%;
-    aspect-ratio: 1;
+    height: 10rem;
     overflow: hidden;
     margin-bottom: 1rem;
     border-radius: 0.5rem;
+    transition: width 300ms ease, height 300ms ease;
 }
 
 .profile-photo {
@@ -132,10 +147,23 @@ section {
     /* Move the enlarged photo up and left to center the face. */
     margin-top: -26%;
     margin-left: -31%;
+    transition: width 300ms ease, margin-top 300ms ease, margin-left 300ms ease;
+}
+
+@media (hover: hover) {
+    .profile-frame:hover {
+        width: 12rem;
+        height: 18rem;
+    }
+
+    .profile-frame:hover .profile-photo {
+        width: 100%;
+        margin: 0;
+    }
 }
 
 .intro-label {
-    color: #245c4b;
+    color: #a8e0c6;
     font-weight: bold;
 }
 
@@ -159,8 +187,8 @@ p {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    background: #245c4b;
-    color: white;
+    background: #a8e0c6;
+    color: #101715;
     padding: 0.65rem 1rem;
     border-radius: 0.5rem;
     font-weight: bold;
@@ -168,7 +196,7 @@ p {
 }
 
 .project-button:hover {
-    background: #1b4639;
+    background: #c3efdb;
 }
 
 .project-grid {
@@ -179,8 +207,16 @@ p {
 
 .project-card {
     padding: 1.25rem;
-    background: white;
-    border: 1px solid #dbdedb;
+    background: #171e1e;
+    border: 1px solid #35413e;
+    border-radius: 0.5rem;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
     border-radius: 0.5rem;
 }
 
@@ -188,19 +224,8 @@ p {
     margin-bottom: 0;
 }
 
-/* Add columns as the screen gets wider. */
 @media (min-width: 40rem) {
     html {
         scroll-padding-top: 6rem;
-    }
-
-    .project-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (min-width: 60rem) {
-    .project-grid {
-        grid-template-columns: repeat(3, 1fr);
     }
 }
